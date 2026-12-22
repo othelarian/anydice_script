@@ -1,0 +1,21 @@
+function: palier V:n {
+  if (V >= 10) { result: 4}
+  else {
+    if (V >= 8) { result: 3}
+    else {
+      if (V >= 6) { result: 2}
+      else { if (V >= 4) { result: 1} else { result: 0} }
+    }
+  }
+}
+
+function: countpal SEQ:s {
+  CNT: 0
+  loop P over {1..#SEQ} { CNT: CNT + [palier P@SEQ] }
+  result: CNT
+}
+
+
+output [countpal 3d4] named "debutant + excellents outils"
+output [palier 1d8] named "expert + outils moisis"
+output [countpal 2d8] + [palier 1d6]
